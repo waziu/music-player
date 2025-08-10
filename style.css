@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: white;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.player {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  height:500px;
+  width: 100%;
+  max-width: 350px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.details h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.details h3 {
+  font-size: 1rem;
+  font-weight: 300;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0;
+}
+
+
+.play-button {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 15px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+}
+
+.play-button .icon {
+  width: 0;
+  height: 0;
+  border-left: 15px solid white;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+.play-button.paused .icon {
+  width: 14px;
+  height: 20px;
+  background: white;
+  border: none;
+  display: flex;
+  position: relative;
+}
+
+.play-button.paused .icon::before,
+.play-button.paused .icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: white;
+}
+
+.play-button.paused .icon::before {
+  left: 0;
+}
+
+.play-button.paused .icon::after {
+  right: 0;
+}
+
+
+.control-button {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+.control-button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #ff6a5b, #f83600);
+}
+
+.control-button .icon {
+  font-size: 20px;
+  color: white;
+  pointer-events: none;
+}
+
+
+.progress-container,
+.volume-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.progress-container input,
+.volume-container input {
+  flex: 1;
+  margin: 0 10px;
+  accent-color: #ffffff;
+}
+
+#current-time,
+#duration {
+  font-size: 0.9rem;
+  width: 40px;
+  text-align: center;
+}
